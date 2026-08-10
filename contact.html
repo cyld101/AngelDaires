@@ -45,6 +45,7 @@
                 <li><a href="team.html">About</a></li>
                 <li><a href="services.html">Services</a></li>
                 <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -57,7 +58,7 @@
         <div class="product-group" style="max-width:980px;margin:1.5rem auto;padding:1.25rem;">
             <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
                 <!-- Contact form -->
-                <form id="contactForm" style="flex:1 1 420px;min-width:280px;" action="#" method="post" aria-label="Contact form">
+                <form id="contactForm" style="flex:1 1 420px;min-width:280px;" action="mailto:office@angeldairies.com" method="post" enctype="text/plain" aria-label="Contact form">
                     <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:0.6rem;">
                         <label for="name">Full name</label>
                         <input id="name" name="name" type="text" required placeholder="Jane Doe" />
@@ -89,15 +90,15 @@
                         <div id="formStatus" aria-live="polite" style="color:#2d3a4a;font-size:0.95rem;"></div>
                     </div>
 
-                    <p style="margin-top:0.75rem;font-size:0.95rem;color:#4a5a6a;">Note: This site does not currently have a server-side mail endpoint. The form validates locally and simulates sending — replace the form action with your endpoint or services like Formspree, Netlify Forms, etc.</p>
+                    <p style="margin-top:0.75rem;font-size:0.95rem;color:#4a5a6a;">Submitting opens your email app with the message ready to send to office@angeldairies.com. Prefer to skip that? Call us at <a href="tel:+14063201448">(406) 320-1448</a>.</p>
                 </form>
 
                 <!-- Contact details / quick actions -->
                 <aside style="flex:0 1 320px;min-width:260px;">
                     <div style="margin-bottom:1rem;">
                         <h3 style="margin:0 0 0.5rem 0;">Get In Touch!</h3>
-                        <p style="margin:0 0 0.5rem 0;">Phone: <a href="tel:+14066718498">(406) 671-8498</a></p>
-                        <p style="margin:0 0 0.5rem 0;">Email: darrickangel@yahoo.com</p>
+                        <p style="margin:0 0 0.5rem 0;">Phone: <a href="tel:+14063201448">(406) 320-1448</a></p>
+                        <p style="margin:0 0 0.5rem 0;">Email: <a href="mailto:office@angeldairies.com">office@angeldairies.com</a></p>
                         <p style="margin:0 0 0.5rem 0;">Hours: Mon–Fri 8:00am–5:00pm</p>
                     </div>
                 </aside>
@@ -110,13 +111,13 @@
     </footer>
 
     <!-- Persistent Phone Button -->
-    <a href="tel:+14066718498" class="phone-btn" id="phoneBtn" role="button" aria-label="Call Angel Dairies at 406 671 8498">
+    <a href="tel:+14063201448" class="phone-btn" id="phoneBtn" role="button" aria-label="Call Angel Dairies at 406 320 1448">
         <span aria-hidden="true">📞</span>
-        <span class="sr-only">(406) 671-8498</span>
+        <span class="sr-only">(406) 320-1448</span>
     </a>
 
     <script>
-    // small client-side validation + simulation of send
+    // client-side validation, then hand the message off to the visitor's email app
     document.getElementById('contactForm').addEventListener('submit', function(e) {
         e.preventDefault();
         var form = e.target;
@@ -131,12 +132,19 @@
             status.textContent = 'Please complete required fields.';
             return;
         }
-        // simulate send
-        status.textContent = 'Sending...';
-        setTimeout(function(){
-            status.textContent = 'Thanks — we received your message. We will be in touch soon.';
-            form.reset();
-        }, 900);
+        var name = form.name.value.trim();
+        var body = [
+            'Name: ' + name,
+            'Email: ' + form.email.value.trim(),
+            'Phone: ' + (form.phone.value.trim() || 'Not provided'),
+            '',
+            form.message.value.trim()
+        ].join('\n');
+        var mailto = 'mailto:office@angeldairies.com'
+            + '?subject=' + encodeURIComponent('Website inquiry from ' + name)
+            + '&body=' + encodeURIComponent(body);
+        status.textContent = 'Opening your email app — press send to deliver your message.';
+        window.location.href = mailto;
     });
 
     // keep nav toggle aria in sync (fallback if toggleMenu not defined elsewhere)
