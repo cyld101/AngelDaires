@@ -204,6 +204,16 @@ p {
     position: relative;
 }
 
+/* Clickable logo (always returns home) */
+.logo a {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+}
+.logo a:hover .logo-text {
+    opacity: 0.9;
+}
+
 .dropdown-menu {
     position: absolute;
     top: 100%;
@@ -1919,6 +1929,8 @@ footer {
         padding: 1rem 0;
         gap: 0;
         box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        max-height: calc(100vh - 72px);
+        overflow-y: auto;
     }
     
     .nav-links.active {
@@ -1938,8 +1950,9 @@ footer {
         margin: 0;
     }
     
-    /* Dropdown adjustments for mobile */
+    /* Dropdown adjustments for mobile: collapsed until tapped */
     .dropdown-menu {
+        display: none;
         position: static;
         opacity: 1;
         visibility: visible;
@@ -1947,6 +1960,10 @@ footer {
         box-shadow: none;
         background: #34495e;
         margin-top: 0.5rem;
+    }
+    
+    .nav-dropdown.open .dropdown-menu {
+        display: block;
     }
     
     /* Hero section mobile adjustments */

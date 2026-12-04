@@ -1,8 +1,25 @@
 // Function to toggle the navigation menu on mobile
 function toggleMenu() {
     const navLinks = document.getElementById("navLinks"); // Get the nav links element
-    navLinks.classList.toggle("active"); // Add or remove the 'active' class to show/hide
+    const isOpen = navLinks.classList.toggle("active"); // Add or remove the 'active' class to show/hide
+    const toggleBtn = document.getElementById("navToggle");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (!isOpen) {
+        document.querySelectorAll(".nav-dropdown.open").forEach(function (d) { d.classList.remove("open"); });
+    }
 }
+
+// Mobile: tapping "Products" toggles its submenu instead of navigating
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".nav-dropdown > a").forEach(function (parentLink) {
+        parentLink.addEventListener("click", function (e) {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                this.parentElement.classList.toggle("open");
+            }
+        });
+    });
+});
 
 // Offset anchor scroll for sticky header on dropdown menu links
 function scrollWithOffset(href, offset) {
@@ -26,10 +43,10 @@ document.querySelectorAll('.dropdown-menu a').forEach(link => {
                 window.clearProductSearch();
             }
             
-            // Hide dropdown menu immediately (for mobile)
-            var dropdownMenu = document.querySelector('.nav-dropdown .dropdown-menu');
-            if (dropdownMenu && window.innerWidth < 800) {
-                dropdownMenu.style.display = 'none';
+            // Collapse mobile dropdown immediately
+            var navDropdown = document.querySelector('.nav-dropdown');
+            if (navDropdown) {
+                navDropdown.classList.remove('open');
             }
             
             // Close mobile nav menu if open
