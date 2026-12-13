@@ -9,7 +9,7 @@
     { name: 'Central Montana Route', color: '#e67e22', towns: [['Roundup',46.4452,-108.5418],['Grass Range',47.0247,-108.8018],['Winnett',47.0036,-108.3509],['Roy',47.3311,-108.9584],['Lewistown',47.0625,-109.4282],['Moore',46.9736,-109.6946],['Winifred',47.5622,-109.3757]], path: [[45.7833,-108.5007],[46.4452,-108.5418],[47.0247,-108.8018],[47.0625,-109.4282],[47.5622,-109.3757]], spurs: [[[47.0247,-108.8018],[47.0036,-108.3509]],[[47.0247,-108.8018],[47.3311,-108.9584]],[[47.0625,-109.4282],[46.9736,-109.6946]]] }
   ];
   var map = L.map(el, { scrollWheelZoom: false });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   var index = {}; var bounds = [];
   routes.forEach(function (r) {
     L.polyline(r.path, { color: r.color, weight: 4, opacity: 0.85, className: 'route-line' }).addTo(map).bindTooltip(r.name, { sticky: true });
