@@ -200,6 +200,34 @@
     <!-- =============================
          Footer
     ============================= -->
+    <!-- SERVICE-MAP-START -->
+<section class="service-area" id="service-area">
+    <div class="container">
+        <div class="section-header">
+            <h2>Where We Deliver</h2>
+            <p>From our Billings warehouse to 21 communities across south central and central Montana. Type your town to check.</p>
+        </div>
+        <form class="map-search" id="mapSearch" role="search">
+            <input type="text" id="mapSearchInput" placeholder="Enter your town, e.g. Red Lodge" aria-label="Check if we deliver to your town">
+            <button type="submit">Do you deliver here?</button>
+        </form>
+        <div id="mapSearchResult" class="map-result" aria-live="polite"></div>
+        <div class="map-wrap"><div id="serviceMap" role="region" aria-label="Map of Angel Dairies delivery routes"></div></div>
+        <div class="route-groups">
+            <div class="route-group"><h4><span class="route-dot" style="background:#e74c3c"></span>Billings Metro</h4><div class="chips"><button type="button" class="town-chip" data-town="billings">Billings</button><button type="button" class="town-chip" data-town="lockwood">Lockwood</button><button type="button" class="town-chip" data-town="huntley">Huntley</button><button type="button" class="town-chip" data-town="shepherd">Shepherd</button></div></div>
+            <div class="route-group"><h4><span class="route-dot" style="background:#8e44ad"></span>Beartooth Route</h4><div class="chips"><button type="button" class="town-chip" data-town="laurel">Laurel</button><button type="button" class="town-chip" data-town="joliet">Joliet</button><button type="button" class="town-chip" data-town="bridger">Bridger</button><button type="button" class="town-chip" data-town="red lodge">Red Lodge</button></div></div>
+            <div class="route-group"><h4><span class="route-dot" style="background:#27ae60"></span>Stillwater Route</h4><div class="chips"><button type="button" class="town-chip" data-town="park city">Park City</button><button type="button" class="town-chip" data-town="columbus">Columbus</button><button type="button" class="town-chip" data-town="absarokee">Absarokee</button><button type="button" class="town-chip" data-town="fishtail">Fishtail</button></div></div>
+            <div class="route-group"><h4><span class="route-dot" style="background:#2980b9"></span>I-90 West Route</h4><div class="chips"><button type="button" class="town-chip" data-town="reed point">Reed Point</button><button type="button" class="town-chip" data-town="big timber">Big Timber</button></div></div>
+            <div class="route-group"><h4><span class="route-dot" style="background:#e67e22"></span>Central Montana Route</h4><div class="chips"><button type="button" class="town-chip" data-town="roundup">Roundup</button><button type="button" class="town-chip" data-town="grass range">Grass Range</button><button type="button" class="town-chip" data-town="winnett">Winnett</button><button type="button" class="town-chip" data-town="roy">Roy</button><button type="button" class="town-chip" data-town="lewistown">Lewistown</button><button type="button" class="town-chip" data-town="moore">Moore</button><button type="button" class="town-chip" data-town="winifred">Winifred</button></div></div>
+        </div>
+        <p class="map-note">Don't see your town? We're growing. <a href="contact.html">Ask us about delivery to your area.</a></p>
+    </div>
+</section>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="service-map.js"></script>
+<!-- SERVICE-MAP-END -->
+
     <footer>
         <div class="footer-content">
             <span>© 2025 Angel Dairies. All rights reserved.</span>
